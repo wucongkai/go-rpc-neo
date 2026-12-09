@@ -1,0 +1,22 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+
+# Test and coverage
+*.test
+*.out
+coverage.txt
+
+# Local IDE / OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Nacos local cache/logs if created locally
+nacos-cache/
+nacos-log/

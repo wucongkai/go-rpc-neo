@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package wheel.rpc.v2;
+
+option go_package = "go-rpc-neo/pkg/protocol/v2pb;v2pb";
+
+// V2 请求信封仅包含语言无关的路由信息与业务消息字节，便于跨语言通信。
+message RpcRequestEnvelope {
+  string service = 1;
+  string method = 2;
+  string request_type = 3;
+  bytes payload = 4;
+  map<string, string> attachments = 5;
+  string schema_version = 6;
+}
+
+// 异常不传输语言特定对象，而是使用稳定的错误码和文本。
+message RpcResponseEnvelope {
+  enum Status {
+    OK = 0;
+    BAD_REQUEST = 1;
+    NOT_FOUND = 2;
+    INTERNAL_ERROR = 3;
+    RATE_LIMITED = 4;
+    DEADLINE_EXCEEDED = 5;
+    SERVER_DRAINING = 6;
+  }
+
+  Status status = 1;
+  string message = 2;
+  string response_type = 3;
+  bytes payload = 4;
+  map<string, string> attachments = 5;
+  string schema_version = 6;
+}

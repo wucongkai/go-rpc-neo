@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package wheel.rpc.example.v2;
+
+option go_package = "go-rpc-neo/examples/pb;pb";
+
+service UserService {
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+}
+
+message GetUserRequest {
+  string name = 1;
+}
+
+message GetUserResponse {
+  string name = 1;
+}
